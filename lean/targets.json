@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4626a4673f0911c68bad3436a9a43667adcefb1ef2248dc59953f8af24e7fe46",
-      "source": {
-        "revision": "f104f8830dd9b9683fcc256b69cc505aa21c035e",
-        "path": "README.md",
-        "sha256": "9dd41642400a964f3cebbc887d803420f234f66cbbc43269ba2a5b3a66073575",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 42, closing correction, with the definition of the eventual summand bound on printed page 33",
-        "prior_credit": "Paul Erdős posed the problem. Andrzej Schinzel identified the error in the counting argument. The Formal Conjectures authors recorded the general question in Lean. Basile Beyer de Ryke’s manuscript gives a proof for order three."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $r\\ge 3$, are there infinitely many positive integers that cannot be written as a sum of at most $r$ positive $r$-powerful numbers?",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 940 题中无法表示为强幂数之和的整数是否有无穷多个",
           "value": "形式命题固定了阶数和例外整数的量词。证明需给出每阶任意大的例外，否证需给出某阶充分大整数的统一表示。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "r 等于三属于本题，二阶另记。N 等于零已排除 n 等于零，空多重集仅和为零。一是每阶强幂数，可重复使用。项数达到上限依然合法。",
+        "correspondence": {
+          "conclusion": "每个适用 r 的不可表示正整数集合无穷，等价于每个自然数界 N 后都有一个不可表示的 n。用经典逻辑否定全称命题得到某个适用 r 和一个界，此界之外每个 n 都可表示。",
+          "correspondence": "固定上游 large_integers 否定自然数 atTop 上的最终可表示。将最终量词展开为阈值，再用经典逻辑移入否定即可得到当前目标。用阈值加一可交换严格与非严格界。正数表示中零项可删，且不改变总和或增加卡数。",
+          "definitions": "第 31 页所说素因子指数至少为 r，逐项等价于正数加数 s 的每个素因子 p 都满足 p 的 r 次幂整除 s。多重集记录加数重数、总项数和自然数总和。",
+          "hypotheses": "r 是至少三的整数。加数为正的 r 阶强幂数，允许重复，个数至多 r。两种语言均未添加互素、互异或恰好 r 项的条件。",
+          "reviewer": "site-review-woWSp20i32mzE4AT96uTbVRQnRAZkrrqVinbi1cOBTU",
+          "scope": "此条覆盖 E940 的无穷多例外子问。第 34 页较强密度猜想及同文相邻子问各有自己的结论。Beyer de Ryke 的书面结果回答三阶实例，固定上游一般声明以 sorry 占位。",
+          "source_statement": "Erdős 1976 年原文第 33 页定义 G_p(r) 为充分大整数所需最小统一项数上界，第 42 页撤回其计数论证并保留 G_p(r) > r 为开放问题。E940 第一问明确从 r 等于三起询问不可表示正整数的无穷性。"
+        },
+        "dependencies": "冻结目标仅导入 Mathlib，并使用自然数素性、整除、乘方、有序关系和多重集。与上游的比较使用 Nat.Full、自然数 atTop 和删零等价。服务端目标检查及站内证明验收以后续同提交正式回执为准。",
+        "domains": "r、N、n、加数和候选素数均在自然数中。r 至少三而 n 严格大于自然数 N，因而自然数表示等价于相应的正整数定域。素性与整除仅检验真正的素因子。",
+        "evidence": {
+          "audit_sha256": "28a8afdfb5976e739607b2d100e4192970d102fb3b0d0fbff08a680b89ce5ff4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "359e8a6c704ec026e6b66bcd0efc64415b6aa0afd4739e610cf5d71f657cf731"
+        },
+        "nonvacuity": "r 等于三时，二可由两个一表示，而四到达不了，因为不超过四的正三阶强幂数只有一，至多三个一的和至多三。这样的有限例子只能核对定义，证明仍须处理任意上界。",
+        "preparer": "site-publication-f104f8830dd9b9683fcc256b69cc505aa21c035e",
+        "reviewer": "site-review-woWSp20i32mzE4AT96uTbVRQnRAZkrrqVinbi1cOBTU",
+        "source_sha256": "9dd41642400a964f3cebbc887d803420f234f66cbbc43269ba2a5b3a66073575",
+        "target_digest": "4626a4673f0911c68bad3436a9a43667adcefb1ef2248dc59953f8af24e7fe46"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 42, closing correction, with the definition of the eventual summand bound on printed page 33",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the problem. Andrzej Schinzel identified the error in the counting argument. The Formal Conjectures authors recorded the general question in Lean. Basile Beyer de Ryke’s manuscript gives a proof for order three.",
+        "revision": "f104f8830dd9b9683fcc256b69cc505aa21c035e",
+        "sha256": "9dd41642400a964f3cebbc887d803420f234f66cbbc43269ba2a5b3a66073575"
+      },
+      "state": "ready",
+      "target_digest": "4626a4673f0911c68bad3436a9a43667adcefb1ef2248dc59953f8af24e7fe46"
     }
   }
 }
