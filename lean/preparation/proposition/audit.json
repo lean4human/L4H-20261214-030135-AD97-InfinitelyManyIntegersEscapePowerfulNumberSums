@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r 等于三进入后件。r 等于二不属于此题，原文第 34 页另行讨论这个边界。",
+      "clause": "order",
+      "conclusion": "需要逐阶证明对应的不可表示集合无上界，例外整数可以随所选阶数变化。",
+      "definitions": "同一个自然数 r 同时给出容许的加数上限和每个素因子所需的最低指数。",
+      "dependencies": "定域由自然数序和不等式完成，阶数没有额外依赖奇偶性、互素性或渐近估计。",
+      "hypotheses": "只有 r 满足 3 ≤ r 才需证明后件。双语题面的整数在这个下界下都与自然数对应。",
+      "nonvacuity": "r 等于三和四都满足下界，量词确实要求同时处理多个有效阶数及其各自的加数限制。",
+      "quantifiers": "阶数 r 在最外层全称量化，后续每条上界、例外和表示条件都在该阶数的作用域内。",
+      "scope_and_credit": "Erdős 原文第 42 页留下最终覆盖问题，E940 第一问和固定 large_integers 声明明确取 r 至少三。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 可以取零并强制 n 至少为一。上游 atTop 的非严格下界可用 N 加一换成严格下界。",
+      "clause": "unbounded-exceptions",
+      "conclusion": "某个 n 必须严格高于所给上界并满足后面的不可表示条件，才能见证该次存在量词。",
+      "definitions": "正整数有界子集必有限，有限子集也有上界，因而在该定义域无穷性等价于无上界。",
+      "dependencies": "对应关系使用自然数初始段有限与 atTop 的尾部定义，冻结目标直接量化上界和例外。",
+      "hypotheses": "N 任取自然数。N 小于 n 与 N 非负共同推出 n 为正，满足两种语言的定义域。",
+      "nonvacuity": "一项固定的例外无法同时见证所有 N，因为把 N 取为该例外本身便违背严格不等式。",
+      "quantifiers": "每个 r 固定后，对每个自然数上界 N 都可以选择一个依赖 r 和 N 的例外 n。",
+      "scope_and_credit": "该条对应 E940 第一问和 Erdős 第 42 页的最终覆盖更正。第 34 页的零密度提问范围更强。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "多重集空和为零，而 n 由严格上界取为正数，所以空和不会见证任何候选 n 的表示。",
+      "clause": "negated-representation",
+      "conclusion": "证明方向给出每阶任意大的不可表示整数。经典逻辑下否证方向给出某阶和统一上界，使更大的每个整数都可表示。",
+      "definitions": "合格表示须同时满足多重集项数、每项正性及强幂条件、自然数总和等于 n 三个条件。",
+      "dependencies": "靠自然数的多重集求和与卡数表达表示。展开否定的尾部等价时使用经典量词否定。",
+      "hypotheses": "在选定 r 和满足 N < n 的候选后检查表示。没有为加数增设互异、互素或按大小排序的要求。",
+      "nonvacuity": "任何有效表示都会击败该 n 的否定，例如两个一可以表示二。要否证全称目标还需要某阶最终覆盖。",
+      "quantifiers": "否定覆盖整个存在量词。对于选出的 n，所有有限多重集只要满足项数及逐项限制，便不能求和得 n。",
+      "scope_and_credit": "第 33 页用充分大整数定义统一项数上界，第 42 页经 Schinzel 指出计数错误后将该断言留为开放。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "项数正好为 r 满足上界，较短的表示也满足。n 为正保证任何合格表示至少有一项。",
+      "clause": "summand-limit-and-sum",
+      "conclusion": "任意正整数的合格表示与满足这个存在式的多重集相互转换，排序的任意性不影响总和。",
+      "definitions": "S.card 按重数计项，S.sum 按重数求和，自然数等式把所得总和固定为原候选 n。",
+      "dependencies": "多重集的 card 和 sum 直接表达重复计项与加法。上游允许零，删除全部零保持和且项数不增。",
+      "hypotheses": "项数只能在 r 以内，且每项为正并通过同一 r 的素因子检验，故不含负数或零项。",
+      "nonvacuity": "在 r 等于三时，三个一恰好表示三。正的三阶强幂数不超过四的只有一，所以四不能靠三项以内表示。",
+      "quantifiers": "对于给定的 r 和 n，表示由某个多重集 S 见证，随后逐一约束所有属于 S 的加数。",
+      "scope_and_credit": "原文第 33 页在定义中写明给定项数或更少，E940 第一问复述同一上限，固定变体也采用多重集。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零在上游 Nat.Full 中合法。对正 n 删除所有零仍得到非空多重集，保持和且项数不增加。",
+      "clause": "positive-summands",
+      "conclusion": "Lean 存在式的每一项都落在英中定义使用的正整数域，因此其表示和题面的正数表示等价。",
+      "definitions": "0 < s 把自然数加数限制为正整数。相应的被表示数正性另由 N < n 给出。",
+      "dependencies": "正数版与上游版的对应使用 Nat.Full.zero_right 描述零的边界，并用自然数加零恒等式删除零项。",
+      "hypotheses": "正性应逐项满足，并与 r 阶整除条件同时检验。一个加数通过条件不能替代其余加数的检验。",
+      "nonvacuity": "正性容许一。由于一没有素因子，它属于每个 r 的强幂数，可实际参与求和。",
+      "quantifiers": "对表示多重集中每个加数 s 都要求正性，它处在存在 S 内并和该加数的素数检验合取。",
+      "scope_and_credit": "Erdős 第 31 页讨论正整数素因子指数。冻结稿把这个定义域放进目标，并保留上游最终覆盖问题的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一无素因子而通过检验。对任意 r 至少三，二的 r 次幂通过，二的前一次幂在素因子二处失败。",
+      "clause": "powerful-definition",
+      "conclusion": "冻结谓词逐个检验任意素因子的指数下界，和英文定义及原文第 31 页的表述一致。",
+      "definitions": "p 的 r 次幂整除加数等价于该素因子在正整数的素因数分解中的指数至少为 r。",
+      "dependencies": "Mathlib 提供自然数素性、乘方和整除。对正数，primeFactors 的成员等价于该数的素因子。",
+      "hypotheses": "该素数谓词与整除条件是蕴含前件，加数正性来自外一层合取，指数沿用既定阶数 r。",
+      "nonvacuity": "素数二在 s 为二的 r 次幂时同时满足素性与整除前件，所以并非所有检验都由空前件成立。",
+      "quantifiers": "每个加数 s 内全称量化自然数 p。只有 p 为素数且整除 s 时才要求对应的幂整除。",
+      "scope_and_credit": "定义来自 Erdős 第 31 页式 16 后的说明。固定上游 Nat.Full 第 27 至 31 行以素因子集表达同一检验。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "多重集包含两个一时，卡数和总和都为二。这一表示在任何有效阶数下符合项数限制。",
+      "clause": "repetitions",
+      "conclusion": "重复项以各自的重数贡献总和，保持原问中按加数个数衡量可表示性的含义。",
+      "definitions": "多重集保存每种值的重数，卡数统计所有出现次数，求和也对每次出现作一次加法。",
+      "dependencies": "Mathlib 的 Multiset 保留重数。原文的求和没有互异前提，固定上游也用相同类型。",
+      "hypotheses": "只要求合计次数在 r 以内以及每个值通过正性和强幂条件。题面两种语言均明确允许重复。",
+      "nonvacuity": "若强制互异，就会排除两个一表示二的合法见证，说明重数会实质改变表示集合。",
+      "quantifiers": "每个候选 n 的表示可选择一个多重集 S，任意合法加数可出现多次并分别计入项数。",
+      "scope_and_credit": "该条对应第 33 页的加数约束以及 Formal Conjectures 固定变体的 S.card。无额外互素要求。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "359e8a6c704ec026e6b66bcd0efc64415b6aa0afd4739e610cf5d71f657cf731",
+  "repository": "lean4human/L4H-20261214-030135-AD97-InfinitelyManyIntegersEscapePowerfulNumberSums",
+  "reviewer_operation": "site-review-woWSp20i32mzE4AT96uTbVRQnRAZkrrqVinbi1cOBTU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读 Paul Erdős 1976 年会议论文印本第 31、33、34、42 页及 E940 第一问。第 31 页明定素因子指数至少为 r。第 33 页定义 G_p(r) 为充分大整数所需项数的最小统一上界。第 42 页记载 Schinzel 指出原计数的数值错误，作者将 G_p(r) > r 留为开放。固定阶数时，排除至多 r 项的最终覆盖恰好等价于不可表示的正整数无上界。E940 第一问明确取每个 r 至少三，原文第 34 页单独讨论二阶，并提出更强的密度猜想。冻结稿两语及 Target.lean 保留域、条件与真假方向，故 open-question 分类成立。固定上游第 76 行只有开放声明。Beyer de Ryke 修订稿定理 1.1、推论 1.2 和第 2 页首段给出三阶特例，普通背景引文准确。",
+  "source_digest": "9dd41642400a964f3cebbc887d803420f234f66cbbc43269ba2a5b3a66073575",
+  "target_id": "proposition"
+}
