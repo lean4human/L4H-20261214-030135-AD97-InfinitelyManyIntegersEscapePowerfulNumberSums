@@ -1,3 +1,19 @@
+# Infinitely Many Integers Unrepresented by Sums of Powerful Numbers in Erdős Problem 940
+
+## Original statement
+
+For every integer $r\ge 3$, are there infinitely many positive integers that cannot be written as a sum of at most $r$ positive $r$-powerful numbers?
+
+## Source or original work
+
+Paul Erdős, Problems and results on number theoretic properties of consecutive integers and related questions (1976), printed page 42, closing correction referring back to the eventual summand bound defined on page 33.
+
+## Definitions and assumptions
+
+A positive integer $m$ is $r$-powerful if $p^r\mid m$ for every prime $p$ dividing $m$. A summand may be repeated.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
