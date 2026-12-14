@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-030135-AD97-InfinitelyManyIntegersEscapePowerfulNumberSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4626a4673f0911c68bad3436a9a43667adcefb1ef2248dc59953f8af24e7fe46",
+      "source": {
+        "revision": "408131d4737658d1d7236d2627018f4e646aff45",
+        "path": "README.md",
+        "sha256": "f60d649f5fa470819ea56eee3d9023d61b82b1e4b9ea05636bae964cedf1844f",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 42, closing correction, with the definition of the eventual summand bound on printed page 33",
+        "prior_credit": "Paul Erdős posed the problem. Andrzej Schinzel identified the error in the counting argument. The Formal Conjectures authors recorded the general question in Lean. Basile Beyer de Ryke’s manuscript gives a proof for order three."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 3$, are there infinitely many positive integers that cannot be written as a sum of at most $r$ positive $r$-powerful numbers?",
+          "title": "Infinitely Many Integers Unrepresented by Sums of Powerful Numbers in Erdős Problem 940",
+          "value": "The quantifiers let a formal proof establish arbitrarily large exceptions at every order, or a disproof establish eventual coverage at a particular order."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 3$，是否都有无穷多个正整数无法写成至多 $r$ 个正的 $r$-强幂数之和？",
+          "title": "Erdős 第 940 题中无法表示为强幂数之和的整数是否有无穷多个",
+          "value": "形式命题固定了阶数和例外整数的量词。证明需给出每阶任意大的例外，否证需给出某阶充分大整数的统一表示。"
+        }
+      }
+    }
+  }
 }
